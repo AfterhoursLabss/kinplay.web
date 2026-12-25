@@ -43,6 +43,7 @@ RoomHost(game) ─────────────────────�
 - **Host reload:** the full state is saved in `secret`. Coming back to the room (same browser, same code) carries on.
 - **Play again in the room:** a game that sets `rematch: true` keeps getting moves and timers after `over`, so it can collect "Play again" taps and start its next round with only those players (Bingo, Dots and Boxes, Chain Reaction, UNO, Scribble). Other games go back to the lobby.
 - **Host gone:** the game pauses for everyone until the host is back, unless the game is `resilient` (below).
+- A code typed into the wrong game says which game it belongs to, with a link.
 
 ### Resilient rooms
 
@@ -58,7 +59,6 @@ Hand-over and rejoining a running game need database access that is only granted
 ### Live channel
 
 A game with a `stage(state)` has a stream that is too frequent for moves (Scribble's drawing). `stage` names a `key` and the one seat that may write now. The host's phone sets `live` to match, and that player adds small text ops under `live/ops`, which every phone reads directly with `room.live.watch`. A new key empties it.
-- A code typed into the wrong game says which game it belongs to, with a link.
 
 ## Adding online play to a game
 
