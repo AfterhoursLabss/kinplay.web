@@ -31,7 +31,7 @@ The Firebase web config is in `src/lib/firebase.ts` with the current values as d
 | Event | When | Parameters |
 | --- | --- | --- |
 | `page_view` | Load and every route change | `page_path`, `page_title`, `page_location` |
-| `cta_click` | Navbar/hero/closing call-to-action | `cta_id` (`play_now`, `explore_games`, `how_it_works`, `get_the_app`), `location` (`navbar`, `navbar_menu`, `hero`, `final_cta`) |
+| `cta_click` | Navbar/hero/closing call-to-action | `cta_id` (`play_now`, `explore_games`, `get_the_app`), `location` (`navbar`, `navbar_menu`, `hero`, `final_cta`) |
 | `nav_click` | Navbar link | `item` (`games`, `how_it_works`, `about`, `get_the_app`), `location` (`navbar`, `navbar_menu`) |
 | `toy_play` | First use of a toy in the Bachpan corner (draw on the slate, spin the lattu, turn the TV knob) | `toy` (`slate`/`lattu`/`tv`) |
 | `install_click` | Install Kinplay button ([pwa.md](pwa.md)) | `result` (`accepted`, `dismissed`, `unavailable` = steps shown) |
