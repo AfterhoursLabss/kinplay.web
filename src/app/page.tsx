@@ -6,6 +6,7 @@ import GameGrid from "@/components/landing/GameGrid";
 import Together from "@/components/landing/Together";
 import HowItWorks from "@/components/landing/HowItWorks";
 import HomeFaq from "@/components/landing/HomeFaq";
+import GetTheApp from "@/components/landing/GetTheApp";
 import FinalCTA from "@/components/landing/FinalCTA";
 import Footer from "@/components/layout/Footer";
 import { MotionRoot } from "@/components/motion/Reveal";
@@ -31,6 +32,7 @@ export default function Home() {
         <Backdrop kind="gingham"><BachpanCorner /></Backdrop>
         <Backdrop kind="confetti"><Together /></Backdrop>
         <Backdrop kind="ruled"><HowItWorks /></Backdrop>
+        <Backdrop kind="graph"><GetTheApp /></Backdrop>
         <Backdrop kind="index"><HomeFaq /></Backdrop>
         <FinalCTA />
       </main>

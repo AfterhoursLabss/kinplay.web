@@ -283,6 +283,9 @@ body {
 :root[data-splash="off"] .kp-splash { display: none; }
 @media (prefers-reduced-motion: reduce) { .kp-splash { display: none; } }
 
+/* Install buttons and links make no sense inside the installed app. */
+@media (display-mode: standalone) { .hide-in-app { display: none; } }
+
 /* Marquee: rows of links that drift sideways, pause on hover and fade at the edges. */
 .kp-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .kp-marquee__track { display: flex; gap: 0.75rem; width: max-content; padding: 0.25rem 0; animation: kp-marquee var(--dur, 30s) linear infinite; }

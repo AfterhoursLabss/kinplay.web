@@ -18,7 +18,9 @@ export type AnalyticsEvent =
   | "game_start"
   | "game_end"
   | "game_exit"
-  | "toy_play";
+  | "toy_play"
+  | "install_click"
+  | "app_installed";
 
 export type AnalyticsParams = Record<string, string | number | boolean | null | undefined>;
 

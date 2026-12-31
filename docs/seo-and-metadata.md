@@ -51,7 +51,7 @@ npm run check:social -- https://your-domain.com
 - JSON-LD from `gameJsonLd(id)`: a `VideoGame` (genre, players, free, web platform) and a `BreadcrumbList`.
 
 **Site files**
-- `manifest.webmanifest`: name, short name, standalone display, portrait, cream theme/background colour, icons.
+- `manifest.webmanifest`: name, short name, standalone display, portrait, cream theme/background colour, icons (one maskable). Installing and offline play are in [pwa.md](pwa.md).
 - `robots.txt`: allows everything and points to the sitemap.
 - `sitemap.xml`: the home page and every game with `status: "live"`. It updates itself when the catalogue changes.
 - `<meta name="theme-color">` is cream. Icons: SVG logo, 192px PNG, Apple touch icon, `favicon.ico`.

@@ -33,6 +33,7 @@ src/
     art/                      Decorative SVG: GameArt (game covers), Avatar
     motion/                   Reveal, Float, MotionRoot (Framer Motion helpers); Scroll.tsx: PinIn, Scribble, Parallax,
                               ScrollPath, ScrollProgress (scroll-triggered motion for the landing page)
+    pwa/                      PwaSetup (service worker, saving games for offline play)
     seo/                      JsonLd (structured data), GameInfo (per-game search copy), FaqList
     analytics/                AnalyticsProvider (page views), GameAnalytics (game_open/exit)
     online/                   Online play screens shared by every game: OnlineRoom (join, lobby, room bar),
@@ -54,6 +55,7 @@ src/
     firebase.ts               Firebase web config (env-overridable)
     site.ts                   Site name, tagline, description, URL (SEO constants)
     seo.ts                    gameMetadata, gameJsonLd, homeJsonLd, collectionMetadata, collectionJsonLd
+    install.ts                useInstallState, promptInstall, isStandalone (installing as an app)
     ui.ts                     button(variant, size), panel, input class strings
     random.ts                 randInt, pick, shuffle
     prng.ts                   Seeded random for pure game reducers (nextRandom, randomSeed)
@@ -80,6 +82,8 @@ Assets live in `public/`. `public/logo.svg` is the source of truth for the logo 
 | `logo.svg` | Logo mark. Used by `components/layout/Logo.tsx` and as the SVG favicon |
 | `logo.png` | 512×512 transparent PNG of the mark |
 | `icon-192.png` | 192×192 PNG icon (PWA / Android) |
+| `icon-maskable-512.png` | 512×512 mark on the cream background, with room for Android to crop it |
+| `sw.js` | Service worker, see [pwa.md](pwa.md) |
 | `apple-touch-icon.png` | 180×180 on the cream background (iOS home screen) |
 | `favicon.ico` | 48×48 legacy favicon |
 | `og.png` | 1200×630 home cover (Open Graph and Twitter), made by `npm run og` |

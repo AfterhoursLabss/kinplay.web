@@ -31,9 +31,11 @@ The Firebase web config is in `src/lib/firebase.ts` with the current values as d
 | Event | When | Parameters |
 | --- | --- | --- |
 | `page_view` | Load and every route change | `page_path`, `page_title`, `page_location` |
-| `cta_click` | Navbar/hero/closing call-to-action | `cta_id` (`play_now`, `explore_games`, `how_it_works`), `location` (`navbar`, `navbar_menu`, `hero`, `final_cta`) |
-| `nav_click` | Navbar link | `item` (`games`, `how_it_works`, `about`), `location` (`navbar`, `navbar_menu`) |
+| `cta_click` | Navbar/hero/closing call-to-action | `cta_id` (`play_now`, `explore_games`, `get_the_app`), `location` (`navbar`, `navbar_menu`, `hero`, `final_cta`) |
+| `nav_click` | Navbar link | `item` (`games`, `how_it_works`, `about`, `get_the_app`), `location` (`navbar`, `navbar_menu`) |
 | `toy_play` | First use of a toy in the Bachpan corner (draw on the slate, spin the lattu, turn the TV knob) | `toy` (`slate`/`lattu`/`tv`) |
+| `install_click` | Install Kinplay button ([pwa.md](pwa.md)) | `result` (`accepted`, `dismissed`, `unavailable` = steps shown) |
+| `app_installed` | The browser reports the install finished (not on iPhone or iPad) | *(none)* |
 | `filter_games` | Play-mode or category chip on the game grid | `mode` (`all`/`online`/`local`/`computer`/`solo`), `category` |
 | `game_card_click` | Opening a game from the grid | `game_id`, `game_title`, `category`, `position` (1-based), `list` (`grid`) |
 | `share` (GA4 recommended) | Share button on a game card | `method` (`native`, `copy`), `content_type` (`game`), `item_id` (game id) |
@@ -75,7 +77,7 @@ Online games (any game, sent only by the host's phone) send `game_start` with `m
 | Hangman | `difficulty` (`Easy`/`Medium`/`Hard`), `category` (a category or `Random`) | `difficulty`, `category` (the word's own), `result` (`won`/`lost`), `score`, `wrong` (wrong letters), `hint` (true/false), `streak`. Never the word. Leaving an unfinished word sends no `game_end` |
 | Sudoku | `difficulty` (`Easy`/`Medium`/`Hard`). Not sent by Continue | `difficulty`, `result` (`solved`/`over`), `mistakes` (always 0 on Easy), `hints` |
 | Block Puzzle | *(none)*. Not sent by Continue | `score`, `moves` (pieces placed) |
-| Maze Paint | `level` (1-100) | `level`, `result` (`won`/`lost`, lost = out of moves), `moves`, `best_moves`, `stars` (0-3) |
+| Maze Paint | `level` (1-100) | `level`, `result` (`won`/`lost`, lost = stuck with no undos left), `undos`, `stars` (0-3) |
 | Slice the Fruit | `mode` (`Classic`/`Timed`/`Relaxed`) | `mode`, `score`, `reason` (`misses`/`bomb`/`time`), `fruits`, `best_combo` |
 | UNO | `mode` (`computer`), `players` (4), `difficulty` (`Easy`/`Medium`/`Hard`) | `mode`, `players`, `difficulty`, `human_place` (1-4), `turns` |
 | Snakes & Ladders | `players`, `exact_finish`, `six_again` | `players`, `winner` (1-based), `rolls` (total), `exact_finish`, `six_again` |
