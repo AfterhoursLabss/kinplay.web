@@ -50,10 +50,17 @@ export default function Navbar() {
             <SoundToggle />
             <ThemeToggle />
             <span className="hidden sm:block"><a href="#games" onClick={() => track("cta_click", { cta_id: "play_now", location: "navbar" })} className={`${button("primary", "sm")} whitespace-nowrap`}>Play Now</a></span>
+            {/* Phones: the app's simple bar plus a way to install it. The links start at tablets. */}
+            <a
+              href="#app" aria-label="Get the app" onClick={() => track("cta_click", { cta_id: "get_the_app", location: "navbar" })}
+              className="btn-3d hide-in-app grid size-10 place-items-center rounded-2xl border-2 border-(--mint-edge) bg-mint text-night [--depth:3px] [--edge:var(--mint-edge)] sm:hidden"
+            >
+              <Download size={18} aria-hidden="true" />
+            </a>
             <button
               type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((o) => !o)}
-              className="btn-3d grid size-10 place-items-center rounded-2xl border-2 border-line bg-card text-ink [--depth:3px] [--edge:var(--line)] md:hidden"
+              className="btn-3d hidden size-10 place-items-center rounded-2xl border-2 border-line bg-card text-ink [--depth:3px] [--edge:var(--line)] sm:grid md:hidden"
             >
               {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
             </button>

@@ -19,22 +19,26 @@ import { homeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+/** Phones open straight on the games, like the app. The introduction sections are for tablets and up. */
+const WIDE = "hidden sm:block";
+
 export default function Home() {
   return (
     <MotionRoot>
       <JsonLd data={homeJsonLd()} />
-      <ScrollProgress />
+      <div className={WIDE}><ScrollProgress /></div>
       <Navbar />
-      <main>
-        <Backdrop kind="paper"><Kite /><Hero /></Backdrop>
-        <Backdrop kind="graph"><ValueStrip /></Backdrop>
+      {/* The bar floats this far below its place in the page, so on phones the games start lower too. */}
+      <main id="top" className="max-sm:pt-3">
+        <div className={WIDE}><Backdrop kind="paper"><Kite /><Hero /></Backdrop></div>
+        <div className={WIDE}><Backdrop kind="graph"><ValueStrip /></Backdrop></div>
         <Backdrop kind="pinboard"><GameGrid /></Backdrop>
         <Backdrop kind="gingham"><BachpanCorner /></Backdrop>
-        <Backdrop kind="confetti"><Together /></Backdrop>
-        <Backdrop kind="ruled"><HowItWorks /></Backdrop>
+        <div className={WIDE}><Backdrop kind="confetti"><Together /></Backdrop></div>
+        <div className={WIDE}><Backdrop kind="ruled"><HowItWorks /></Backdrop></div>
         <Backdrop kind="graph"><GetTheApp /></Backdrop>
         <Backdrop kind="index"><HomeFaq /></Backdrop>
-        <FinalCTA />
+        <div className={WIDE}><FinalCTA /></div>
       </main>
       <Footer />
     </MotionRoot>
