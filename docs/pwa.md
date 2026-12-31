@@ -1,6 +1,6 @@
 # Installing Kinplay as an app (PWA)
 
-The website can be installed on Android, iPhone, iPad, Windows, Mac and Linux straight from the browser. This is separate from the store apps in the `kinplay-app` repository.
+The website can be installed on Android, iPhone, iPad, Windows, Mac and Linux straight from the browser. This installs the website itself, not the builds from the `kinplay-app` repository: it updates whenever the website is deployed.
 
 | Piece | File |
 | --- | --- |
@@ -8,7 +8,7 @@ The website can be installed on Android, iPhone, iPad, Windows, Mac and Linux st
 | Service worker | `public/sw.js` |
 | Registers the worker, saves the games | `src/components/pwa/PwaSetup.tsx` (in the root layout) |
 | Install state and prompt | `src/lib/install.ts`; the script that catches the browser's prompt early is in `src/app/layout.tsx` |
-| "Get the app" section | `src/components/landing/GetTheApp.tsx` (`/#app`), linked from the hero, navbar and footer |
+| "Get the app" section | `src/components/landing/GetTheApp.tsx` (`/#app`), linked from the hero (tablets and up), navbar and footer |
 
 ## Installing
 

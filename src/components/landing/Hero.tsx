@@ -94,7 +94,7 @@ export default function Hero() {
   const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, reduced ? 1 : 0.15]);
   const shelfScale = useTransform(scrollYProgress, [0, 1], [1, reduced ? 1 : 0.9]);
   return (
-    <section ref={ref} id="top" className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-24">
+    <section ref={ref} className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-24">
       <motion.div className="relative z-10" style={{ y: textY, opacity: textOpacity }}>
         <motion.p {...rise(0)} className="inline-flex items-center gap-2 rounded-full bg-mint-soft px-3.5 py-1.5 text-sm font-semibold">
           <span className="size-2 rounded-full bg-mint" aria-hidden="true" /> Game night, sorted

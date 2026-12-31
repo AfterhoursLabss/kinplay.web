@@ -75,6 +75,13 @@ export function connect(): Promise<Conn> {
   return conn;
 }
 
+/** Gives up on a server call after `ms`. Without it, a phone with Wi-Fi but no internet would wait forever. */
+export function withTimeout<T>(work: Promise<T>, ms = 15000): Promise<T> {
+  let id: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => { id = setTimeout(() => reject(new Error("Timed out")), ms); });
+  return Promise.race([work, late]).finally(() => clearTimeout(id));
+}
+
 const path = (code: string, ...rest: string[]) => ["rooms", code, ...rest].join("/");
 const pack = (v: unknown) => ({ v: JSON.stringify(v) });
 const unpack = <T,>(snap: { val(): unknown }): T | null => {

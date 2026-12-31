@@ -5,7 +5,7 @@ import { liveGames } from "@/lib/catalogue";
 
 const links = [
   { href: "/#games", label: "Games" },
-  { href: "/#about", label: "About" },
+  { href: "/#about", label: "About", className: "max-sm:hidden" },
   { href: "/#app", label: "Get the app", className: "hide-in-app" },
   { href: "mailto:dev.vishalaakash@gmail.com", label: "Contact" },
 ];
@@ -26,7 +26,7 @@ export default function Footer() {
           </nav>
           <p className="text-sm text-muted">© {new Date().getFullYear()} Kinplay</p>
         </div>
-        <div className="mt-8 grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
+        <div className="mt-8 hidden gap-8 border-t border-line pt-8 sm:grid sm:grid-cols-2">
           <nav aria-label="Play a game">
             <h2 className="font-display text-base font-bold">Play a game</h2>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[15px] text-muted">

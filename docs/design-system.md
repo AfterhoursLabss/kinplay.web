@@ -118,8 +118,9 @@ Other shared components: `GameShell` (game page chrome), `Stat` (a small labelle
 - Tap targets at least 44px high (the `md` button is 48px). Put the main action where a thumb reaches it.
 - Use `min-h-dvh` (not `vh`) so mobile browser toolbars don't cut the layout, and respect `env(safe-area-inset-bottom)` for bottom-fixed UI.
 - Single-column layouts by default; grids expand at `sm:`.
-- No horizontal page overflow. Horizontally scrollable strips (like the category filter) are contained.
+- No horizontal page overflow. Prefer controls that fit (the phone game filters are five equal buttons and a menu) to strips that scroll sideways.
 - Primary actions are large, full-width on phones where it helps.
+- **Home page on phones** (under 640px) looks like the Kinplay app: it opens on the games, with small cards two to a row, the play-mode filter as five equal buttons, the category filter as a menu (`CategoryMenu`), a room code box when **Online** is picked (`JoinRoom`), and cards that don't animate in. The hero, Why Kinplay, Together, How it works and closing sections, "Coming soon" cards and footer link lists are hidden there, but stay in the HTML for search engines. The navbar shows sound, theme and an install button. When you change this layout, change it in `kinplay-app` too.
 - Test at 390×800 before anything else.
 
 ## Navigation
