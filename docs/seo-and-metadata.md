@@ -21,8 +21,8 @@ Link crawlers (Facebook, WhatsApp, X, LinkedIn, Slack, iMessage) can only load a
 
 `SITE_URL` is resolved at **build time**, first match wins:
 
-1. `NEXT_PUBLIC_SITE_URL`: set this to your real domain, e.g. `https://kinplay.example` (recommended; see `.env.example`)
-2. `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`
+1. `NEXT_PUBLIC_SITE_URL`: only needed to override the address, for example for a copy on another domain (see `.env.example`)
+2. On Vercel, `LIVE_URL` in `src/lib/site.ts`: `https://kinplay.afterhourslabs.space`. Change it there if the domain changes
 3. `URL` (Netlify), `RENDER_EXTERNAL_URL`, `RAILWAY_PUBLIC_DOMAIN`, `CF_PAGES_URL`, `FLY_APP_NAME`
 4. `http://localhost:3000`: fine for development. **If a production build falls back to this, every preview URL points at localhost and no image will load anywhere.** The build prints a `[kinplay] NEXT_PUBLIC_SITE_URL is not set…` warning when this happens.
 
@@ -31,7 +31,7 @@ After changing the value, **rebuild and redeploy** (it is baked in at build time
 ### Checking a deployment
 
 ```bash
-npm run check:social -- https://your-domain.com
+npm run check:social -- https://kinplay.afterhourslabs.space
 ```
 
 `scripts/check-social.mjs` fetches the home page and every game page as a link crawler would and verifies, for each: `og:title` and `og:description` exist; `og:url` and `canonical` are on your domain and not localhost; `og:image` and `twitter:image` are absolute, not localhost, and actually return an image under 5MB. It exits non-zero if anything fails, so it can run in CI after a deploy.
@@ -106,7 +106,7 @@ People search for a game by name ("snake game", "imposter word game") or by need
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | The real domain. Required for correct canonicals, sitemap and previews. |
+| `NEXT_PUBLIC_SITE_URL` | Overrides the address. Not needed on Vercel, which uses `LIVE_URL` from `src/lib/site.ts`. |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console verification token (adds `google-site-verification`). |
 | `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Bing Webmaster Tools token (adds `msvalidate.01`). |
 | `NEXT_PUBLIC_YANDEX_SITE_VERIFICATION` | Yandex Webmaster token. |
