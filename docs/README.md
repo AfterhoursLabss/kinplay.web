@@ -10,6 +10,7 @@ Start here. Keep these files in sync with the code: every change updates the doc
 | [adding-a-game.md](adding-a-game.md) | Step-by-step checklist for shipping a new game |
 | [seo-and-metadata.md](seo-and-metadata.md) | Metadata, structured data, sitemap, manifest and the cover-image generator |
 | [analytics.md](analytics.md) | Firebase Analytics setup, every event and parameter, and how to measure each game |
+| [pwa.md](pwa.md) | Installing the website as an app, the service worker and offline play |
 | [online-play.md](online-play.md) | Online rooms (Poker with friends): Firebase setup, data layout, security rules, local emulator testing |
 
 ## Games

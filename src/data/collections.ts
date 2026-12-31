@@ -139,6 +139,7 @@ export const collectionBySlug = (slug: string) => collections.find((c) => c.slug
 /** Questions shown on the home page, and in its FAQ structured data. */
 export const homeFaq: Faq[] = [
   { q: "What is Kinplay?", a: "Kinplay is a free collection of games to play with friends, cousins and family. Pass one phone around, or play online with everyone on their own phone. Nobody needs an account or a download." },
+  { q: "Can I install Kinplay as an app?", a: "Yes. Tap Install Kinplay on the home page to add it to your phone or computer. On an iPhone or iPad, use Share and then Add to Home Screen. Once installed, the games you play on one device also work without internet." },
   { q: "Is Kinplay free?", a: "Yes. Every game is free to play, with no sign-up and no in-app purchases." },
   { q: "Do we each need a phone?", a: "No, but you can. Most games work on one shared phone that you pass around. Almost every game can also be played online: one person makes a room and the others join with a four-letter code on their own phones, from anywhere." },
   { q: "How do I play online with friends?", a: "Open a game and tap Play online with friends, then Create a room. Share the code or invite link. Friends tap Join and enter their name. No account is needed, and some games let you fill empty seats with computer players." },

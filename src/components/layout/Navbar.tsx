@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CircleHelp, Info, LayoutGrid, Menu, X } from "lucide-react";
+import { CircleHelp, Download, Info, LayoutGrid, Menu, X } from "lucide-react";
 import Logo from "@/components/layout/Logo";
 import SoundToggle from "@/components/layout/SoundToggle";
 import ThemeToggle from "@/components/layout/ThemeToggle";
@@ -12,6 +12,7 @@ const links = [
   { id: "games", href: "#games", label: "Games", Icon: LayoutGrid },
   { id: "how_it_works", href: "#how", label: "How it works", Icon: CircleHelp },
   { id: "about", href: "#about", label: "About", Icon: Info },
+  { id: "get_the_app", href: "#app", label: "Get the app", Icon: Download, className: "hide-in-app" },
 ];
 
 export default function Navbar() {
@@ -42,7 +43,7 @@ export default function Navbar() {
           <a href="#top" aria-label="Kinplay home" className="shrink-0 rounded-full"><Logo /></a>
           <ul className="hidden items-center gap-8 text-[15px] font-medium text-ink md:flex">
             {links.map((l) => (
-              <li key={l.href}><a href={l.href} onClick={() => track("nav_click", { item: l.id, location: "navbar" })} className="transition-colors hover:text-lav-text">{l.label}</a></li>
+              <li key={l.href} className={l.className}><a href={l.href} onClick={() => track("nav_click", { item: l.id, location: "navbar" })} className="transition-colors hover:text-lav-text">{l.label}</a></li>
             ))}
           </ul>
           <div className="flex shrink-0 items-center gap-2">
@@ -68,8 +69,8 @@ export default function Navbar() {
               className="absolute inset-x-0 top-full mt-2 origin-top rounded-3xl border border-line bg-card p-2 shadow-[0_12px_32px_rgba(41,38,56,0.14)] md:hidden"
             >
               <ul className="grid gap-1">
-                {links.map(({ id, href, label, Icon }) => (
-                  <li key={href}>
+                {links.map(({ id, href, label, Icon, className }) => (
+                  <li key={href} className={className}>
                     <a
                       href={href} onClick={() => { setOpen(false); track("nav_click", { item: id, location: "navbar_menu" }); }}
                       className="flex min-h-13 items-center gap-3 rounded-2xl px-3 font-display text-lg font-bold hover:bg-lav-soft active:bg-lav-soft"

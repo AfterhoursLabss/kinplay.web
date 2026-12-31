@@ -73,7 +73,7 @@ The landing page should feel like a well-loved scrapbook: paper, tape and things
   | Kind | Look | Used for |
   | --- | --- | --- |
   | `paper` | Static crumpled paper: two grey textures lit from different angles (`public/textures/crumpled-paper*.svg`), the second laid over at 35 %; strength `--crease-opacity` (0.55 light, 0.28 dark) | Hero only |
-  | `graph` | Graph paper | Why Kinplay |
+  | `graph` | Graph paper | Why Kinplay, Get the app |
   | `pinboard` | Dotted pinboard | Game grid |
   | `gingham` | Checked tablecloth | Bachpan corner |
   | `confetti` | Soft pastel dots | Together |

@@ -6,6 +6,7 @@ import { liveGames } from "@/lib/catalogue";
 const links = [
   { href: "/#games", label: "Games" },
   { href: "/#about", label: "About" },
+  { href: "/#app", label: "Get the app", className: "hide-in-app" },
   { href: "mailto:dev.vishalaakash@gmail.com", label: "Contact" },
 ];
 
@@ -20,7 +21,7 @@ export default function Footer() {
           </div>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[15px] font-medium">
-              {links.map((l) => <li key={l.label}><a href={l.href} className="hover:text-lav-text">{l.label}</a></li>)}
+              {links.map((l) => <li key={l.label} className={l.className}><a href={l.href} className="hover:text-lav-text">{l.label}</a></li>)}
             </ul>
           </nav>
           <p className="text-sm text-muted">© {new Date().getFullYear()} Kinplay</p>

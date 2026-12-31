@@ -4,6 +4,7 @@ import "./globals.css";
 import AnalyticsProvider from "@/components/analytics/AnalyticsProvider";
 import ClickSounds from "@/components/layout/ClickSounds";
 import Splash from "@/components/layout/Splash";
+import PwaSetup from "@/components/pwa/PwaSetup";
 import { SITE, SITE_URL, TWITTER_HANDLE, VERIFICATION } from "@/lib/site";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], display: "swap" });
@@ -11,6 +12,9 @@ const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], display
 
 // Light is the default. Dark is used only if the visitor chose it with the toggle.
 const themeInit = `var t="light";try{if(localStorage.getItem("theme")==="dark")t="dark"}catch(e){}document.documentElement.dataset.theme=t;try{if(sessionStorage.getItem("splash"))document.documentElement.dataset.splash="off";else sessionStorage.setItem("splash","1")}catch(e){}`;
+
+// Keeps the browser's install prompt for our own button. It can arrive before React starts. See lib/install.ts.
+const installInit = `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installPrompt=e;dispatchEvent(new Event("kinplay:install"))});`;
 
 const ogImage = { url: "/og.png", width: 1200, height: 630, type: "image/png", alt: `${SITE.name}: ${SITE.tagline}` };
 
@@ -57,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${bricolage.variable} ${dmSans.variable} antialiased`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInit + installInit }} />
       </head>
       {/* Browser extensions (e.g. Bitdefender) inject attributes onto <body> before hydration. */}
       <body suppressHydrationWarning>
@@ -65,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <ClickSounds />
         <AnalyticsProvider />
+        <PwaSetup />
       </body>
     </html>
   );

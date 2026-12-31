@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Dice5 } from "lucide-react";
+import { Dice5, Download } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { Game } from "@/data/games";
 import { liveGames } from "@/lib/catalogue";
@@ -111,12 +111,15 @@ export default function Hero() {
         <motion.p {...rise(2)} className="mt-6 max-w-lg text-lg leading-relaxed text-muted sm:text-xl">
           Discover fun games to play with your cousins, friends, and everyone in between. Pick a game and start playing.
         </motion.p>
-        <motion.div {...rise(3)} className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <motion.div {...rise(3)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a href="#games" onClick={() => track("cta_click", { cta_id: "explore_games", location: "hero" })} className={button("primary", "lg")}>
             Explore Games
           </a>
           <a href="#how" onClick={() => track("cta_click", { cta_id: "how_it_works", location: "hero" })} className={button("ghost", "lg")}>
             How It Works
+          </a>
+          <a href="#app" onClick={() => track("cta_click", { cta_id: "get_the_app", location: "hero" })} className={button("mint", "lg", "hide-in-app")}>
+            <Download size={20} aria-hidden="true" /> Get the App
           </a>
         </motion.div>
         <motion.div {...rise(4)} className="mt-8 flex items-center gap-3">
