@@ -21,8 +21,8 @@ Link crawlers (Facebook, WhatsApp, X, LinkedIn, Slack, iMessage) can only load a
 
 `SITE_URL` is resolved at **build time**, first match wins:
 
-1. `NEXT_PUBLIC_SITE_URL`: only needed to override the address, for example for a copy on another domain (see `.env.example`)
-2. On Vercel, `LIVE_URL` in `src/lib/site.ts`: `https://kinplay.afterhourslabs.space`. Change it there if the domain changes
+1. On Vercel, always `LIVE_URL` in `src/lib/site.ts`: `https://kinplay.afterhourslabs.space`. Change it there if the domain changes. A `NEXT_PUBLIC_SITE_URL` in the project's settings has no effect
+2. `NEXT_PUBLIC_SITE_URL`: the address of a copy on another host (see `.env.example`)
 3. `URL` (Netlify), `RENDER_EXTERNAL_URL`, `RAILWAY_PUBLIC_DOMAIN`, `CF_PAGES_URL`, `FLY_APP_NAME`
 4. `http://localhost:3000`: fine for development. **If a production build falls back to this, every preview URL points at localhost and no image will load anywhere.** The build prints a `[kinplay] NEXT_PUBLIC_SITE_URL is not set…` warning when this happens.
 
@@ -106,7 +106,7 @@ People search for a game by name ("snake game", "imposter word game") or by need
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Overrides the address. Not needed on Vercel, which uses `LIVE_URL` from `src/lib/site.ts`. |
+| `NEXT_PUBLIC_SITE_URL` | The address of a copy on another host. Ignored on Vercel, which uses `LIVE_URL` from `src/lib/site.ts`. |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console verification token (adds `google-site-verification`). |
 | `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Bing Webmaster Tools token (adds `msvalidate.01`). |
 | `NEXT_PUBLIC_YANDEX_SITE_VERIFICATION` | Yandex Webmaster token. |

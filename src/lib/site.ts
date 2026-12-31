@@ -11,15 +11,16 @@ const withProtocol = (host: string) => (/^https?:\/\//.test(host) ? host : `http
  * links, the sitemap and structured data all need an absolute, publicly reachable URL, so
  * this must not fall back to localhost in production.
  *
- * Order: NEXT_PUBLIC_SITE_URL (to override it), then LIVE_URL on Vercel, then the URL another host
- * exposes at build time (Netlify, Render, Railway, Cloudflare Pages, Fly), then localhost.
+ * On Vercel it is always LIVE_URL, so an old NEXT_PUBLIC_SITE_URL left in the project's settings can't
+ * bring back an old address. Elsewhere: NEXT_PUBLIC_SITE_URL, then the URL the host exposes at build time
+ * (Netlify, Render, Railway, Cloudflare Pages, Fly), then localhost.
  */
 function resolveSiteUrl() {
   // Read each variable literally (process.env.NAME): Next tracks these to invalidate its
   // build cache and to inline NEXT_PUBLIC_* values. Aliasing process.env would hide them.
   const fromHost =
-    process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL ? LIVE_URL : "") ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.URL || // Netlify
     process.env.RENDER_EXTERNAL_URL ||
     process.env.RAILWAY_PUBLIC_DOMAIN ||
