@@ -1,4 +1,7 @@
 /** Site-wide constants used by metadata, the manifest, robots, sitemap and structured data. */
+
+/** Where Kinplay lives. */
+const LIVE_URL = "https://kinplay.afterhourslabs.space";
 const LOCAL_URL = "http://localhost:3000";
 
 const withProtocol = (host: string) => (/^https?:\/\//.test(host) ? host : `https://${host}`);
@@ -8,16 +11,15 @@ const withProtocol = (host: string) => (/^https?:\/\//.test(host) ? host : `http
  * links, the sitemap and structured data all need an absolute, publicly reachable URL, so
  * this must not fall back to localhost in production.
  *
- * Order: NEXT_PUBLIC_SITE_URL (set this to your real domain), then the URL the host
- * exposes at build time (Vercel, Netlify, Render, Railway, Cloudflare Pages, Fly), then localhost.
+ * Order: NEXT_PUBLIC_SITE_URL (to override it), then LIVE_URL on Vercel, then the URL another host
+ * exposes at build time (Netlify, Render, Railway, Cloudflare Pages, Fly), then localhost.
  */
 function resolveSiteUrl() {
   // Read each variable literally (process.env.NAME): Next tracks these to invalidate its
   // build cache and to inline NEXT_PUBLIC_* values. Aliasing process.env would hide them.
   const fromHost =
     process.env.NEXT_PUBLIC_SITE_URL ||
-    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
-    process.env.VERCEL_URL ||
+    (process.env.VERCEL ? LIVE_URL : "") ||
     process.env.URL || // Netlify
     process.env.RENDER_EXTERNAL_URL ||
     process.env.RAILWAY_PUBLIC_DOMAIN ||
